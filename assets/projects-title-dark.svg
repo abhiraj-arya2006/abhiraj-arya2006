@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 56" width="840" height="56" role="img" aria-label="Projects"><style>svg{--f:#ffd0c8}text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.s{animation:sq 10s linear infinite both}.in{animation:in .5s ease-out both}
+@keyframes sq{0%{opacity:0;fill:var(--f)}2%{opacity:1;fill:var(--f)}6%{opacity:1;fill:var(--c)}66%{opacity:1}70%,100%{opacity:0;fill:var(--c)}}
+@keyframes nm{0%{opacity:0;fill:var(--f)}2%{opacity:1;fill:var(--f)}6%,30%{opacity:1;fill:var(--c)}33%{fill:var(--f)}38%,48%{fill:var(--c)}51%{fill:var(--f)}56%{fill:var(--c)}66%{opacity:1}70%,100%{opacity:0;fill:var(--c)}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.n{animation-name:nm}@media (prefers-reduced-motion:reduce){.s,.in{animation:none}}</style><rect x=".5" y=".5" width="839" height="55" rx="10" fill="#0d0709" stroke="#3a171b"/>
+<rect x="24" y="23" width="10" height="10" rx="2" fill="#f0444a"/>
+<text x="44" y="33" font-size="15" fill="#f3e9e9" font-weight="700">projects</text>
+<text x="128.8" y="33" font-size="12.5" fill="#a58c8f" >gh repo list --pinned</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 138" width="414" height="138" role="img" aria-label="FieryVision-AI: Spots industrial fire risk worldwide from near-real-time NASA satellite data."><style>svg{--f:#ffd0c8}text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.s{animation:sq 10s linear infinite both}.in{animation:in .5s ease-out both}
+@keyframes sq{0%{opacity:0;fill:var(--f)}2%{opacity:1;fill:var(--f)}6%{opacity:1;fill:var(--c)}66%{opacity:1}70%,100%{opacity:0;fill:var(--c)}}
+@keyframes nm{0%{opacity:0;fill:var(--f)}2%{opacity:1;fill:var(--f)}6%,30%{opacity:1;fill:var(--c)}33%{fill:var(--f)}38%,48%{fill:var(--c)}51%{fill:var(--f)}56%{fill:var(--c)}66%{opacity:1}70%,100%{opacity:0;fill:var(--c)}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.n{animation-name:nm}@media (prefers-reduced-motion:reduce){.s,.in{animation:none}}</style><rect x=".5" y=".5" width="413" height="137" rx="10" fill="#0d0709" stroke="#3a171b"/>
+<path d="M24 24h12v14l-6-4-6 4z" fill="#f0444a"/>
+<text x="46" y="36" font-size="16" fill="#f0444a" font-weight="700">FieryVision-AI</text>
+<text x="24" y="66" font-size="13" fill="#f3e9e9" >Spots industrial fire risk worldwide from</text>
+<text x="24" y="86" font-size="13" fill="#f3e9e9" >near-real-time NASA satellite data.</text>
+<rect x="24" y="109" width="9" height="9" rx="2" fill="#f0444a"/>
+<text x="42" y="118" font-size="12" fill="#a58c8f" >Python  TypeScript  NASA FIRMS</text>
+<rect class="s" style="--c:#ff8a7d;animation-delay:1.37s" fill="#ff8a7d" x="340" y="24" width="10.5" height="10.5" rx="1.5"/>
+<rect class="s" style="--c:#a81c23;animation-delay:0.49s" fill="#a81c23" x="353" y="24" width="10.5" height="10.5" rx="1.5"/>
+<rect class="s" style="--c:#a81c23;animation-delay:1.30s" fill="#a81c23" x="366" y="24" width="10.5" height="10.5" rx="1.5"/>
+<rect class="s" style="--c:#6e1218;animation-delay:1.16s" fill="#6e1218" x="379" y="24" width="10.5" height="10.5" rx="1.5"/>
+<rect class="s" style="--c:#6e1218;animation-delay:0.27s" fill="#6e1218" x="340" y="37" width="10.5" height="10.5" rx="1.5"/>
+<rect class="s" style="--c:#a81c23;animation-delay:1.04s" fill="#a81c23" x="353" y="37" width="10.5" height="10.5" rx="1.5"/>
+<rect class="s" style="--c:#a81c23;animation-delay:1.26s" fill="#a81c23" x="366" y="37" width="10.5" height="10.5" rx="1.5"/>
+<rect class="s" style="--c:#ff8a7d;animation-delay:0.28s" fill="#ff8a7d" x="379" y="37" width="10.5" height="10.5" rx="1.5"/>
+</svg>
