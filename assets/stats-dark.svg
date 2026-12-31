@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 222" width="840" height="222" role="img" aria-label="Stats: 160 commits, 12 PRs, 7 issues, 26 repos, 6 stars"><style>svg{--f:#ffd0c8}text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 222" width="840" height="222" role="img" aria-label="Stats: 162 commits, 12 PRs, 7 issues, 27 repos, 6 stars"><style>svg{--f:#ffd0c8}text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
 .s{animation:sq 10s linear infinite both}.in{animation:in .5s ease-out both}
 @keyframes sq{0%{opacity:0;fill:var(--f)}2%{opacity:1;fill:var(--f)}6%{opacity:1;fill:var(--c)}66%{opacity:1}70%,100%{opacity:0;fill:var(--c)}}
 @keyframes nm{0%{opacity:0;fill:var(--f)}2%{opacity:1;fill:var(--f)}6%,30%{opacity:1;fill:var(--c)}33%{fill:var(--f)}38%,48%{fill:var(--c)}51%{fill:var(--f)}56%{fill:var(--c)}66%{opacity:1}70%,100%{opacity:0;fill:var(--c)}}
@@ -14,7 +14,7 @@
 <rect class="s" style="--c:#e5383b;animation-delay:0.48s" fill="#e5383b" x="34" y="112" width="50" height="9" rx="2"/>
 <rect class="s" style="--c:#e5383b;animation-delay:0.60s" fill="#e5383b" x="34" y="101" width="50" height="9" rx="2"/>
 <rect class="s" style="--c:#f0444a;animation-delay:0.72s" fill="#f0444a" x="34" y="90" width="50" height="9" rx="2"/>
-<text x="59" y="82" font-size="14" fill="#f3e9e9" text-anchor="middle" font-weight="700">160</text>
+<text x="59" y="82" font-size="14" fill="#f3e9e9" text-anchor="middle" font-weight="700">162</text>
 <text x="59" y="184" font-size="12" fill="#a58c8f" text-anchor="middle">commits</text>
 <rect class="s" style="--c:#e5383b;animation-delay:0.20s" fill="#e5383b" x="122" y="156" width="50" height="9" rx="2"/>
 <rect class="s" style="--c:#e5383b;animation-delay:0.32s" fill="#e5383b" x="122" y="145" width="50" height="9" rx="2"/>
@@ -32,7 +32,7 @@
 <rect class="s" style="--c:#e5383b;animation-delay:0.84s" fill="#e5383b" x="298" y="134" width="50" height="9" rx="2"/>
 <rect class="s" style="--c:#e5383b;animation-delay:0.96s" fill="#e5383b" x="298" y="123" width="50" height="9" rx="2"/>
 <rect class="s" style="--c:#f0444a;animation-delay:1.08s" fill="#f0444a" x="298" y="112" width="50" height="9" rx="2"/>
-<text x="323" y="104" font-size="14" fill="#f3e9e9" text-anchor="middle" font-weight="700">26</text>
+<text x="323" y="104" font-size="14" fill="#f3e9e9" text-anchor="middle" font-weight="700">27</text>
 <text x="323" y="184" font-size="12" fill="#a58c8f" text-anchor="middle">repos</text>
 <rect class="s" style="--c:#e5383b;animation-delay:0.80s" fill="#e5383b" x="386" y="156" width="50" height="9" rx="2"/>
 <rect class="s" style="--c:#e5383b;animation-delay:0.92s" fill="#e5383b" x="386" y="145" width="50" height="9" rx="2"/>
@@ -59,7 +59,8 @@
 <rect class="s" style="--c:#e5383b;animation-delay:0.36s" fill="#e5383b" x="638" y="92" width="11" height="11" rx="1.5"/>
 <rect class="s" style="--c:#a81c23;animation-delay:0.44s" fill="#a81c23" x="652" y="92" width="11" height="11" rx="1.5"/>
 <rect class="s" style="--c:#e5383b;animation-delay:0.52s" fill="#e5383b" x="666" y="92" width="11" height="11" rx="1.5"/>
-<text x="816" y="102" font-size="12" fill="#a58c8f" text-anchor="end">5</text>
+<rect class="s" style="--c:#e5383b;animation-delay:0.60s" fill="#e5383b" x="680" y="92" width="11" height="11" rx="1.5"/>
+<text x="816" y="102" font-size="12" fill="#a58c8f" text-anchor="end">6</text>
 <text x="490" y="128" font-size="12.5" fill="#f3e9e9" >TypeScript</text>
 <rect class="s" style="--c:#a81c23;animation-delay:0.40s" fill="#a81c23" x="610" y="118" width="11" height="11" rx="1.5"/>
 <rect class="s" style="--c:#e5383b;animation-delay:0.48s" fill="#e5383b" x="624" y="118" width="11" height="11" rx="1.5"/>
