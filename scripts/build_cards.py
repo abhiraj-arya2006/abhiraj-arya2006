@@ -1,7 +1,7 @@
 """Builds every profile card into assets/. Standard library only.
 Run: python scripts/build_cards.py        Real public numbers are fetched from GitHub each run.
 Everything is fetched before anything is written, so a failed fetch leaves the old cards alone."""
-import collections, datetime, json, math, os, random, re, urllib.request
+import collections, datetime, json, math, os, random, re, urllib.error, urllib.request
 from html import escape
 from pathlib import Path
 
@@ -19,15 +19,16 @@ THEMES = {
 SHOW = ["dark"]   # add "light" to build light cards again
 
 # ---------- content: edit these ----------
-ABOUT = [  # real latest commit of each repo when written
-    ("d65dc3c", "Spotify-Companion: AI curator that builds playlists", "Dec 2026"),
-    ("9c61385", "FloodShield: river flood early warning for two Indian basins", "Nov 2026"),
-    ("99a28ea", "gnnome-dh5alpha: testing a graph neural net genome assembler", "Nov 2026"),
-    ("97e8bc7", "FieryVision-AI: industrial fire risk from NASA satellite data", "Sep 2026"),
-    ("95edc4b", "SAGA: a 3D night walk through a Kyoto temple in Three.js", "Aug 2026"),
-    ("f0c0acc", "abhii-portfolio: my site in React, GSAP and Three.js", "May 2026"),
-    ("", "init: joined GitHub", "Aug 2020"),
-]
+ABOUT_ROWS = 6
+NOTES = {  # git log text; a repo not listed here uses its GitHub description
+    "Premier-League-Predictor": "win, draw and loss odds for matches",
+    "Spotify-Companion": "AI curator that builds playlists",
+    "FloodShield": "river flood early warning for two Indian basins",
+    "gnnome-dh5alpha": "testing a graph neural net genome assembler",
+    "FieryVision-AI": "industrial fire risk from NASA satellite data",
+    "SAGA": "a 3D night walk through a Kyoto temple in Three.js",
+    "abhii-portfolio": "my site in React, GSAP and Three.js",
+}
 STACK = [("python", "Python", "#4b8bbe"), ("typescript", "TypeScript", "#3178c6"), ("javascript", "JavaScript", "#e0b800"),
          ("react", "React", "#22a7c9"), ("threedotjs", "Three.js", None), ("gsap", "GSAP", "#5fa81f"),
          ("cplusplus", "C++", "#2f74b5"), ("html5", "HTML", "#e34f26"), ("css3", "CSS", "#2d7fd3")]
@@ -73,11 +74,34 @@ def streaks(counts):
         cur += 1
     return cur, best
 
+def last_commit(repo):
+    """My latest commit, so a bot that commits daily doesn't keep a repo on top. None if the repo is empty."""
+    url = f"https://api.github.com/repos/{USER}/{repo}/commits?per_page=1"
+    try:
+        found = json.loads(get(f"{url}&author={USER}")) or json.loads(get(url))
+    except urllib.error.HTTPError as e:
+        if e.code == 409:   # empty repository
+            return None
+        raise
+    return (found[0]["commit"]["committer"]["date"], found[0]["sha"][:7]) if found else None
+
+def git_log(repos):
+    recent = sorted((r for r in repos if r["name"] != USER), key=lambda r: r["pushed_at"], reverse=True)[:15]
+    rows = [(*c, r) for r in recent if (c := last_commit(r["name"]))]
+    rows.sort(key=lambda x: x[0], reverse=True)
+    log = []
+    for i, (date, sha, r) in enumerate(rows[:ABOUT_ROWS]):
+        note = NOTES.get(r["name"]) or " ".join((r["description"] or "").split())
+        msg, room = f'{r["name"]}: {note}' if note else r["name"], 78 if i else 62   # the first row also holds (HEAD -> main)
+        log.append((sha, msg if len(msg) <= room else msg[:room - 1].rstrip(" ,.:;") + "\u2026",
+                    datetime.date.fromisoformat(date[:10]).strftime("%b %Y")))
+    return log + [("", "init: joined GitHub", "Aug 2020")]
+
 def fetch():
     count = lambda q: json.loads(get(f"https://api.github.com/search/{q}&per_page=1"))["total_count"]
     days, total = parse_calendar(get(f"https://github.com/users/{USER}/contributions"))
     repos = [r for r in json.loads(get(f"https://api.github.com/users/{USER}/repos?per_page=100")) if not r["fork"]]
-    return dict(days=days, total=total, commits=count(f"commits?q=author:{USER}"),
+    return dict(log=git_log(repos), days=days, total=total, commits=count(f"commits?q=author:{USER}"),
                 prs=count(f"issues?q=author:{USER}+type:pr"), issues=count(f"issues?q=author:{USER}+type:issue"),
                 repos=len(repos), stars=sum(r["stargazers_count"] for r in repos),
                 langs=collections.Counter(r["language"] for r in repos if r["language"]))
@@ -120,11 +144,12 @@ def header(t, theme, _):
     b += [text(317, 212, "Building AI, satellite and genomics tools,", t["text"], 14.5), text(317, 233, "and 3D sites for the web.", t["text"], 14.5)]
     return card(t, 300, b, "Abhii: pixel portrait and name made of contribution squares")
 
-def about(t, *_):
+def about(t, _, d):
+    log = d["log"]
     b = title(t, "about", "git log --graph")
     y0, gap = 66, 27
-    b.append(f'<path d="M33 {y0} V{y0 + gap * (len(ABOUT) - 1)}" stroke="{t["red"]}" stroke-width="2"/>')
-    for i, (sha, msg, when) in enumerate(ABOUT):
+    b.append(f'<path d="M33 {y0} V{y0 + gap * (len(log) - 1)}" stroke="{t["red"]}" stroke-width="2"/>')
+    for i, (sha, msg, when) in enumerate(log):
         y = y0 + i * gap
         dot = (f'<circle cx="33" cy="{y}" r="5" fill="{t["bg"]}" stroke="{t["red"]}" stroke-width="2"/>' if i == 0 else
                f'<rect x="28" y="{y-5}" width="10" height="10" rx="2" fill="{t["red"]}"/>')
@@ -132,7 +157,7 @@ def about(t, *_):
         sh = f'<tspan fill="{t["dim"]}">{sha} </tspan>' if sha else ""
         b.append(f'<g class="in" style="animation-delay:{i*.18:.2f}s">{dot}<text x="54" y="{y+4.5}" font-size="13" fill="{t["text"]}">{sh}{head}{escape(msg)}</text>'
                  + text(816, y + 4.5, when, t["dim"], 12, 'text-anchor="end"') + "</g>")
-    return card(t, y0 + gap * len(ABOUT) + 2, b, "About: " + "; ".join(m for _, m, _ in ABOUT))
+    return card(t, y0 + gap * len(log) + 2, b, "About: " + "; ".join(m for _, m, _ in log))
 
 def stack(t, *_):
     b = title(t, "stack", f"ls ~/stack | wc -l  {len(STACK)}")
